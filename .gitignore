@@ -1,0 +1,16 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Local vector database & private user documents (never push private data!)
+chroma_db/
+data/
+*.env
+
+# IDE & OS files
+.vscode/
+.DS_Store
