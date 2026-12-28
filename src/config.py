@@ -12,12 +12,31 @@ DATA_DIR = BASE_DIR / "data"
 CHROMA_DIR = BASE_DIR / "chroma_db"
 
 # --- Document Ingestion Settings ---
-SUPPORTED_EXTENSIONS = (".pdf", ".docx", ".pptx", ".txt")
-DOCUMENT_CATEGORIES = ("corporate", "academic", "general")
+# Formats handled by dedicated parsers (preserving pages, slides, tables, etc.)
+RICH_DOCUMENT_EXTENSIONS = (
+    ".pdf",
+    ".docx",
+    ".pptx",
+    ".xlsx",
+    ".csv",
+    ".html",
+    ".htm",
+    ".epub",
+)
+
+# If True, any other text-based file (.txt, .md, .json, .xml, .log, code, etc.)
+# is automatically detected and ingested as UTF-8 text
+ENABLE_TEXT_FALLBACK = True
+
+# Guardrail so huge binary files don't freeze an 8 GB RAM machine
+MAX_FILE_SIZE_MB = int(os.getenv("MAX_FILE_SIZE_MB", "50"))
+
+# Default workspace/tag when none is provided (users can create any custom label)
+DEFAULT_WORKSPACE = os.getenv("DEFAULT_WORKSPACE", "default")
 
 # --- Chunking Settings (we will experiment & tune these later) ---
 # Chunk size = max characters per piece of text stored in the database
-# Chunk overlap = shared characters between adjacent chunks so sentences aren't cut off mid-thought
+# Chunk overlap = shared characters between adjacent chunks so context isn't cut off
 CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "800"))
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))
 
@@ -38,9 +57,12 @@ def ensure_directories() -> None:
 
 if __name__ == "__main__":
     ensure_directories()
-    print(f"Base directory : {BASE_DIR}")
-    print(f"Data directory : {DATA_DIR}")
-    print(f"Vector DB dir  : {CHROMA_DIR}")
-    print(f"Supported types: {SUPPORTED_EXTENSIONS}")
-    print(f"Embedding model: {EMBEDDING_MODEL_NAME}")
-    print(f"Local LLM      : {OLLAMA_MODEL_NAME}")
+    print(f"Base directory     : {BASE_DIR}")
+    print(f"Data directory     : {DATA_DIR}")
+    print(f"Vector DB dir      : {CHROMA_DIR}")
+    print(f"Rich formats       : {RICH_DOCUMENT_EXTENSIONS}")
+    print(f"Text fallback      : {ENABLE_TEXT_FALLBACK}")
+    print(f"Default workspace  : {DEFAULT_WORKSPACE}")
+    print(f"Max file size (MB) : {MAX_FILE_SIZE_MB}")
+    print(f"Embedding model    : {EMBEDDING_MODEL_NAME}")
+    print(f"Local LLM          : {OLLAMA_MODEL_NAME}")
