@@ -10,6 +10,10 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 CHROMA_DIR = BASE_DIR / "chroma_db"
+LOGS_DIR = BASE_DIR / "logs"
+
+# --- Logging Settings ---
+LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 
 # --- Document Ingestion Settings ---
 # Formats handled by dedicated parsers (preserving pages, slides, tables, etc.)
@@ -53,6 +57,7 @@ def ensure_directories() -> None:
     """Create required local storage folders if they do not exist yet."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     CHROMA_DIR.mkdir(parents=True, exist_ok=True)
+    LOGS_DIR.mkdir(parents=True, exist_ok=True)
 
 
 if __name__ == "__main__":
